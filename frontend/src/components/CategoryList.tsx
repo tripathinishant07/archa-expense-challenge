@@ -1,3 +1,6 @@
+/**
+ * Displays categories and exposes select/edit actions.
+ */
 import type { ExpenseCategory } from "../api";
 
 type Props = {
@@ -20,6 +23,7 @@ export default function CategoryList({
         {categories.map((category) => (
           <div
             key={category.id}
+            // Highlight the card being edited so the related form below is easier to associate.
             className={`card ${selectedCategoryId === category.id ? "selected" : ""}`}
           >
             <button

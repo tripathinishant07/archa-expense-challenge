@@ -1,3 +1,7 @@
+/**
+ * Main page for managing expense categories and codes.
+ * Holds top level state for selection, loading, and edit flows.
+ */
 import { useEffect, useState, useRef } from "react";
 import {
   createCategory,
@@ -16,16 +20,19 @@ import CodeList from "./components/CodeList";
 import "./index.css";
 
 export default function App() {
+  // Top level data state loaded from the backend.
   const [categories, setCategories] = useState<ExpenseCategory[]>([]);
   const [selectedCategory, setSelectedCategory] =
     useState<ExpenseCategory | null>(null);
   const [codes, setCodes] = useState<ExpenseCode[]>([]);
 
+  // UI state for loading/error feedback and edit sections.
   const [loadingCategories, setLoadingCategories] = useState(true);
   const [loadingCodes, setLoadingCodes] = useState(false);
   const [pageError, setPageError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
+  // Edit targets shown in the lower edit forms.
   const [editingCategory, setEditingCategory] =
     useState<ExpenseCategory | null>(null);
   const [editingCode, setEditingCode] = useState<ExpenseCode | null>(null);
@@ -33,6 +40,7 @@ export default function App() {
   const editCodeRef = useRef<HTMLDivElement | null>(null);
   const editCategoryRef = useRef<HTMLDivElement | null>(null);
 
+  // Fetch all categories and keep the current selection in sync after writes.
   async function loadCategories() {
     try {
       setLoadingCategories(true);
@@ -54,6 +62,7 @@ export default function App() {
     }
   }
 
+  // Fetch codes only for the selected category.
   async function loadCodes(categoryId: number) {
     try {
       setLoadingCodes(true);
@@ -86,6 +95,7 @@ export default function App() {
     }
   }, [successMessage]);
 
+  // Category writes use pessimistic updates: refresh from the backend after save.
   async function handleCreateCategory(payload: {
     name: string;
     is_active: boolean;
@@ -95,6 +105,7 @@ export default function App() {
     await loadCategories();
   }
 
+  // Category edits use full PUT payloads, so the existing category value is preserved.
   async function handleUpdateCategory(payload: {
     name: string;
     is_active: boolean;
@@ -105,6 +116,7 @@ export default function App() {
     await loadCategories();
   }
 
+  // Code writes use pessimistic updates: refresh from the backend after save.
   async function handleCreateCode(payload: {
     code: string;
     description: string;
@@ -120,6 +132,7 @@ export default function App() {
     await loadCodes(selectedCategory.id);
   }
 
+  // Code edits use full PUT payloads, so the existing code value is preserved.
   async function handleUpdateCode(payload: {
     code: string;
     description: string;

@@ -3,9 +3,12 @@ from django.core.management.base import BaseCommand
 from expenses.models import ExpenseCategory, ExpenseCode
 
 class Command(BaseCommand):
+    """Seed local demo data for categories and expense codes."""
+
     help = "Seed local demo data"
 
     def handle(self, *args, **options):
+        # Small deterministic dataset for local testing and demo flows.
         categories_data = [
             {
                 "name": "Travel",

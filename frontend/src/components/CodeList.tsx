@@ -1,3 +1,6 @@
+/**
+ * Displays codes for the currently selected category.
+ */
 import type { ExpenseCode } from "../api";
 
 type Props = {
@@ -20,6 +23,7 @@ export default function CodeList({ codes, editingCode, onEdit }: Props) {
       {codes.map((code) => (
         <div
           key={code.id}
+          // Highlight the card being edited so the related form below is easier to associate.
           className={`card ${editingCode?.id === code.id ? "selected" : ""}`}
         >
           <div>

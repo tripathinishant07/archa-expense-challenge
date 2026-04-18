@@ -1,3 +1,7 @@
+/**
+ * Reusable form for creating or editing an expense category.
+ * Uses `initialValue` when rendered in edit mode.
+ */
 import { useEffect, useState } from "react";
 import type { ExpenseCategory } from "../api";
 
@@ -27,6 +31,7 @@ export default function CategoryForm({
     e.preventDefault();
     setError("");
 
+    // Keep client side validation minimal and let the backend remain the source of truth.
     if (!name.trim()) {
       setError("Category name is required.");
       return;

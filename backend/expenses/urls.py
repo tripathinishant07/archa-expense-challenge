@@ -1,3 +1,4 @@
+"""API routes for expense categories and expense codes."""
 from django.urls import path
 
 from .views import (

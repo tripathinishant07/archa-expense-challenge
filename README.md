@@ -2,7 +2,20 @@
 
 A small full-stack internal admin tool for managing Expense Categories and Expense Codes.
 
-The focus of this implementation is clarity, pragmatic design, and strong engineering judgment within a time-boxed environment.
+The focus of this implementation is clarity, pragmatic design, and strong engineering judgment within a time boxed environment.
+
+---
+
+## Screenshots
+
+### Main View
+![Main UI](docs/screenshots/main.png)
+
+---
+
+## System Flow
+
+User → React UI → API → Django View → Serializer → Database
 
 ---
 
@@ -140,8 +153,8 @@ The test suite is intentionally **minimal but meaningful**, aligned with the tim
 
 ## Trade-offs Due to Time Constraints
 
-- Used **DRF generic class-based views** instead of viewsets/routers to keep the API explicit and easy to review
-- Kept the frontend as a **single-page admin tool** with local component state
+- Used **DRF generic class based views** instead of viewsets/routers to keep the API explicit and easy to review
+- Kept the frontend as a **single page admin tool** with local component state
 - Focused validation on required cases:
   - empty values
   - duplicate category names
@@ -196,7 +209,7 @@ Current approach:
 
 Production approach:
 - Add `updated_at` field
-- Require clients to send the last-known version
+- Require clients to send the last known version
 - Reject stale updates with `409 Conflict`
 - Provide clear UI feedback for conflicts
 
@@ -241,8 +254,8 @@ Today I completed the initial full-stack implementation for the expense admin to
 
 On the backend, I implemented APIs for listing, creating, and updating categories and expense codes. I added validation, ensured correct 400 vs 404 behaviour, and included seed data for easier local setup.
 
-On the frontend, I built a single-page admin interface that supports category selection, code listing, and add/edit workflows. Loading states, basic error handling, and active/inactive indicators are included.
+On the frontend, I built a single page admin interface that supports category selection, code listing, and add/edit workflows. Loading states, basic error handling, and active/inactive indicators are included.
 
 I kept the implementation intentionally lightweight to stay within the time box and focused on correctness and clarity rather than polish. I also added a small set of meaningful tests on both backend and frontend.
 
-If I had more time, I would improve form UX, expand test coverage, and introduce authentication, concurrency handling, and pagination for a production-ready system.
+If I had more time, I would improve form UX, expand test coverage, and introduce authentication, concurrency handling, and pagination for a production ready system.

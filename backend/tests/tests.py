@@ -6,6 +6,8 @@ from expenses.models import ExpenseCategory
 
 # Create your tests here.
 class CategoryApiTests(APITestCase):
+    """Selective API tests covering one success path and one validation failure."""
+
     def test_create_category_success(self):
         payload = {"name": "Software", "is_active": True}
 

@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import CategoryList from "./CategoryList";
 
 describe("CategoryList", () => {
+  // Verify that active/inactive state is rendered correctly from props.
   it("shows active and inactive states correctly", () => {
     render(
       <CategoryList

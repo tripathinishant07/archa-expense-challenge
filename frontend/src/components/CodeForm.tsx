@@ -1,3 +1,7 @@
+/**
+ * Reusable form for creating or editing an expense code.
+ * In edit mode, the existing code value is resubmitted to support full PUT updates.
+ */
 import { useEffect, useState } from "react";
 import type { ExpenseCode } from "../api";
 
@@ -44,6 +48,9 @@ export default function CodeForm({
 
     try {
       setIsSaving(true);
+
+      // For edit mode, resubmit the existing code value because the backend expects
+      // a full PUT payload rather than a partial update.
       await onSubmit({
         code: isCreate ? code.trim() : (initialValue?.code ?? ""),
         description: description.trim(),

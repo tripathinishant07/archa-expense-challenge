@@ -3,6 +3,8 @@ from django.db import models
 # Create your models here.
 
 class ExpenseCategory(models.Model):
+    """Configuration entity representing a group of expense codes."""
+
     name = models.CharField(max_length=255, unique=True)
     is_active = models.BooleanField(default=True)
 
@@ -10,6 +12,8 @@ class ExpenseCategory(models.Model):
         return self.name
 
 class ExpenseCode(models.Model):
+    """Expense code belonging to a single category."""
+
     category = models.ForeignKey(
         ExpenseCategory,
         on_delete=models.CASCADE,
@@ -20,6 +24,7 @@ class ExpenseCode(models.Model):
     is_active = models.BooleanField(default=True)
 
     class Meta:
+        # Prevent duplicate code values within the same category.
         unique_together = ("category", "code")
         ordering = ["id"]
 

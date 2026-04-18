@@ -1,5 +1,10 @@
+/**
+ * Thin API client for the expense admin tool.
+ * Keeps HTTP calls separate from UI components.
+ */
 import axios from "axios";
 
+// Shared axios instance for local API calls.
 export const api = axios.create({
   baseURL: "http://127.0.0.1:8000",
 });
